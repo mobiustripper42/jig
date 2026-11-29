@@ -20,7 +20,7 @@ revisit_if: "A fallback recurs past its revisit line twice without being coded, 
 
 Specs built code for every case that could occur. The operator, 2026-11-26: "we just build
 everything because we write code." Haul issue 235 specced a guard for about one load in a hundred,
-which a refresh fixes, and it cost every user on every load. Background and incidents: issue #148.
+which a refresh fixes, and it cost every user a vanishing button and a flipping Save. Background and incidents: issue #148.
 
 Trialled by paste-in on Haul issues 272, 262, 263 and Muster issues 1295, 1236, 1238, 1279.
 Muster 1295 closed not planned after one pass. Haul 262's best find was breakage elsewhere, a

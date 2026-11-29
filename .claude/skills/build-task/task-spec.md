@@ -77,8 +77,8 @@ Every line in the sections below carries its source:
      Then one line per case, for reference:
      - **<case>** (AC ids, if any): cause <what fails, at which moment>; rarity <how often, or
        guess>; risk <what, for whom, repairable or not>; burden <+N points>, <normal path or off
-       it>. → AC<n>, or fallback: <who or what catches it, and where that's written>; revisit
-       <when it would be worth coding>.
+       it>. Then → AC<n>, or → fallback: <who or what catches it, and where that's written>;
+       revisit <when it would be worth coding>.
 
      The rules:
      - Each case names its cause: what fails, at which moment. No cause means it isn't a case.
