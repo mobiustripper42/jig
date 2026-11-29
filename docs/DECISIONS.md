@@ -81,6 +81,7 @@ that never reached the spec is a red build rather than prose nobody cross-read.
 - DEC-J038 — Any session may read any repo on this machine
 - DEC-J039 — A browser run is not a standing step
 - DEC-J040 — Every uncommon case is weighed on rarity, risk and burden before it is coded
+- DEC-J041 — The hand-back sample and /sample are removed
 
 ### Model selection
 - DEC-J009 — Model and effort settings for sessions and agents

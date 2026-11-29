@@ -3,7 +3,7 @@ schema: 1
 id: DEC-J032
 title: "The hand-back carries a script-picked sample, answered through /sample"
 topic: "Session workflow & skills"
-status: "active"
+status: "superseded"
 date: "2026-11-18"
 ruling: "A script, not the builder, picks 2 tests and 1 function from the changed lines, and /kill-this prints them last. /sample records the answers in the session file. Answering never gates a merge."
 claims:
@@ -16,6 +16,7 @@ claims:
   - kind: "file"
     target: ".claude/skills/kill-this/SKILL.md"
     note: "Steps 5 and 6: block and hand-back"
+superseded_by: DEC-J041
 revisit_if: "About 20 samples are answered and the counts or the discussion's cost need changing, or answering has become a gate."
 ---
 
