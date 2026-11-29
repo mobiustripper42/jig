@@ -5,7 +5,7 @@ branch: task/drop-installs-trigger
 started: 2026-11-24T19:43:54Z
 ended:
 points:
-pr_numbers: [142, 143, 144, 145, 146, 147]
+pr_numbers: [142, 143, 144, 145, 146, 147, 151]
 status: open
 transcript: /home/eric/.claude/projects/-home-eric-jig/aa823fcc-9b0d-52be-a818-975758c4d468.jsonl
 ---
@@ -99,6 +99,20 @@ transcript: /home/eric/.claude/projects/-home-eric-jig/aa823fcc-9b0d-52be-a818-9
 **Points:** 1
 **Branch:** task/read-any-repo
 **Opened at:** 2026-11-26T01:18:11Z
+**Sample:** none — no changed test or function in a JS/TS file
+
+## Task 7: Spec walk: add the Rarity, risk and burden stop
+
+**Completed:**
+- `.claude/skills/build-task/task-spec.md`: the walk has six stops, with Rarity, risk and burden third. Stop 2 starts each criterion with a plain sentence. The new `## Rarity, risk and burden` section carries issue #149's rules, plus a rule that a context file with no `## Never silently` section reads as "None yet" (AC5).
+- `scaffold/claude/CLAUDE-context.md`: a `## Never silently` section after Blast-Radius Triggers, reading "None yet".
+- `docs/decisions/DEC-J040-every-uncommon-case-is-weighed-before-it-is-coded.md` (draft), plus the regenerated `docs/DECISIONS.md`.
+
+**Code review:** @code-review 5 findings, nothing blocking. Two were fixed: the case line format, and the Haul 235 cost wording. The absent-section rule and "strongest answer" were kept and are labelled in the pull request. A note for the sync round: an issue specced under the old template fails Step 0's every-heading test. /security-review not run (no trigger). @ui-reviewer not run (no ui-context.md).
+**PR:** [PR #151](https://github.com/mobiustripper42/jig/pull/151)
+**Points:** 3
+**Branch:** task/149-rarity-risk-burden
+**Opened at:** 2026-11-29T02:28:34Z
 **Sample:** none — no changed test or function in a JS/TS file
 
 **Next Steps:**
