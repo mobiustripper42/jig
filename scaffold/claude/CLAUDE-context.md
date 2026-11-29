@@ -106,6 +106,14 @@ If this section is absent the skill falls back to five generic triggers, which a
 
 **The test when a path isn't listed:** *does a number this code produces end up on someone's paycheck or invoice?* If yes it's the money path, whether or not a payment provider is anywhere near the diff. Add it the first time you notice, not the second.
 
+## Never silently
+
+Read at the spec walk's Rarity, risk and burden stop (`.claude/skills/build-task/task-spec.md`). The few things in this project that must never fail unnoticed, each with the fallback that catches it. A case one of these covers takes that fallback without debate, before rarity or burden is weighed. Keep it to a few lines: a long list is a list nobody applies.
+
+One line each: `<what must never fail unnoticed>` → `<who or what catches it, and where that's written down>`. For example, money in means a reservation exists or an admin knows.
+
+None yet.
+
 ## Migration Protocol (project)
 
 The migration **discipline** is in the shell and is universal: schema changes go through
