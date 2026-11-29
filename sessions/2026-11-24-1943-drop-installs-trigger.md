@@ -5,7 +5,7 @@ branch: task/drop-installs-trigger
 started: 2026-11-24T19:43:54Z
 ended:
 points:
-pr_numbers: [142, 143, 144, 145, 146, 147, 151]
+pr_numbers: [142, 143, 144, 145, 146, 147, 151, 152]
 status: open
 transcript: /home/eric/.claude/projects/-home-eric-jig/aa823fcc-9b0d-52be-a818-975758c4d468.jsonl
 ---
@@ -114,6 +114,20 @@ transcript: /home/eric/.claude/projects/-home-eric-jig/aa823fcc-9b0d-52be-a818-9
 **Branch:** task/149-rarity-risk-burden
 **Opened at:** 2026-11-29T02:28:34Z
 **Sample:** none — no changed test or function in a JS/TS file
+
+## Task 8: Remove the hand-back sample and /sample
+
+**Completed:**
+- Deleted `.claude/skills/sample/` (`SKILL.md`, `sample.mjs`) and `scripts/sample.test.mjs`.
+- `.claude/skills/kill-this/SKILL.md`: dropped Step 3's sample exception, Step 5's base and picker, the task block's sample line, and Step 6's sample print. `.claude/skills/build-task/SKILL.md`: the hand-back no longer repeats the sample.
+- Removed `/sample` from `CLAUDE.md`, `docs/AGENTS.md` and `docs/CHEATSHEET.md`.
+- `docs/decisions/DEC-J041-the-hand-back-sample-is-removed.md` (active) supersedes DEC-J032, which is now `superseded`. `docs/DECISIONS.md` regenerated.
+
+**Code review:** @code-review 2 findings, both optional cleanups. The DEC-J033 citation was left as history. The decision search went in the pull request body. /security-review not run (no trigger). @ui-reviewer not run (no ui-context.md).
+**PR:** [PR #152](https://github.com/mobiustripper42/jig/pull/152)
+**Points:** 2
+**Branch:** task/150-remove-sample
+**Opened at:** 2026-11-29T02:37:18Z
 
 **Next Steps:**
 
