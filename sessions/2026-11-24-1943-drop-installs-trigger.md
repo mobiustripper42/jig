@@ -103,9 +103,9 @@ transcript: /home/eric/.claude/projects/-home-eric-jig/aa823fcc-9b0d-52be-a818-9
 
 **Next Steps:**
 
-_Saved 2026-11-25T17:51:56Z by /save-this._
+_Saved 2026-11-29T01:10:00Z by /save-this._
 
-**Next task:** Not named — the operator: "nothing is next, just waiting for the haul browser runs"
+**Next task:** issue #149, add the Rarity, risk and burden stop to the spec walk. The plan is the issue body and is not approved yet: present it and wait for a go. It's a docs and template task, so it uses the normal loop, not `/build-task`.
 
 **Open pull requests:** none — every pull request in `pr_numbers` is merged.
 
@@ -118,12 +118,14 @@ _Saved 2026-11-25T17:51:56Z by /save-this._
 - No uncommitted files kept around; nothing in the workflow keeps a file uncommitted on purpose (operator, 2026-11-11, dropping Haul's Step 0 rule).
 - Specs are written on Fable while the subscription allows, otherwise on Opus. Opus is the `/build-task` Lead. The operator switches models by hand, out of habit, with no reminder and no decision record (operator, 2026-11-14: "too fluid" for a DEC).
 - Harvests are done ad hoc and sometimes need a little adjustment; no harvest skill (operator, 2026-11-20).
+- No syncs to the projects until the new `task-spec.md` lands (issue #149). Then one round to Centerline, Muster, Haul and Sheepdog. Soundings waits for its reboot (operator, 2026-11-26: "we will do that once the new task-spec is ready").
 
-**Parking lot:** nothing.
+**Parking lot:**
+1. Remove `/sample` (issue #150)
 
 **Carry-over:**
-- Haul browser run trial: three screen tasks, instruction pasted into the Haul session on 2026-11-24, no workflow file changed. At the third task's hand-back it lists three `Browser run:` lines with each task's cost; no defect found only there means drop it.
-- Muster, Haul and centerline have not been synced since PRs 142 to 146. Until they are, their `/retro` still runs the UI review and has no context review.
+- Issue #149's body holds the final stop rules, harvested from six trial specs (Haul 272, 262, 263; Muster 1295, 1236, 1238, 1279). Issue #148 holds the background and closes once #149 ships. `/build-task` Step 0 already refuses a blank section, so the new section needs no gate change.
+- Muster and Haul sessions are still running the stop 3 paste-in from issue #148 until the sync brings the template.
 - When the length analysis is re-run: Muster keeps its ~300 guideline and ~800 review flag on purpose, as a kind of control. The 8 dormant repos keep the 200 rule until each is rebooted (operator, 2026-11-23).
 
 **Context:**
