@@ -70,7 +70,6 @@ Two things the gate cannot check, which is why they are here:
 | `/its-alive` | Session start |
 | `/build-task` | A task that changes behaviour, spec walked |
 | `/kill-this` | **Per task** |
-| `/sample` | After a hand-back, optional |
 | `/save-this` | Between tasks, before `/clear` |
 | `/its-dead` | Session end (once) |
 | `/start-phase` | Phase start |
