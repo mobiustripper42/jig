@@ -5,7 +5,7 @@ branch: task/drop-installs-trigger
 started: 2026-11-24T19:43:54Z
 ended:
 points:
-pr_numbers: [142, 143, 144, 145, 146, 147, 151, 152]
+pr_numbers: [142, 143, 144, 145, 146, 147, 151, 152, 156]
 status: open
 transcript: /home/eric/.claude/projects/-home-eric-jig/aa823fcc-9b0d-52be-a818-975758c4d468.jsonl
 ---
@@ -128,6 +128,22 @@ transcript: /home/eric/.claude/projects/-home-eric-jig/aa823fcc-9b0d-52be-a818-9
 **Points:** 2
 **Branch:** task/150-remove-sample
 **Opened at:** 2026-11-29T02:37:18Z
+
+## Task 9: A task's base comes from the newest open PR; /build-task cuts the branch
+
+**Completed:**
+- `.claude/skills/kill-this/base.mjs` (new) and `scripts/base.test.mjs` (33 tests): the base is the newest open `task/*`, `feature/*` or `claude/*` PR, or `main`. `--contained` takes the one the branch was cut from, and refuses on any `gh` or git error.
+- `.claude/skills/build-task/SKILL.md`: Step 0 cuts from the spec's Cut from line, stops if `base.mjs` disagrees, and treats an existing task branch as a re-run.
+- `.claude/skills/kill-this/SKILL.md`: `BASE` comes from `base.mjs --contained`, with a base row in the receipt and a generated stacked line. Plus `task-spec.md`'s Cut from line, `/its-alive` Scan B, and `/start-phase`'s cut.
+- `CLAUDE.md`: cut from the Cut from line; `/build-task` cuts. The ≤3 cap is dropped, and the base, feature-draft and merge-commit rules are added.
+- `docs/decisions/DEC-J042-a-task-builds-on-the-newest-open-pr.md` (draft), carrying Muster DEC-059's backport.
+- Same window: issues 154 (fleet merge settings) and 155 (VPS vs cloud research) were opened. The operator set jig, Muster and Haul to merge commits only, with delete-on-merge.
+
+**Code review:** @code-review 8 findings. The git-error bug was fixed through @test-writer and @implementer. The sibling base case is a fallback (operator). Five were fixed by the Lead, and one is noted. /security-review not run (no trigger). @ui-reviewer not run (no ui-context.md).
+**PR:** [PR #156](https://github.com/mobiustripper42/jig/pull/156)
+**Points:** 5
+**Branch:** task/153-base-from-newest-pr
+**Opened at:** 2026-11-30T03:55:36Z
 
 **Next Steps:**
 
