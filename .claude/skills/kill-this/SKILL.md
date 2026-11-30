@@ -70,7 +70,7 @@ Build the PR title from the issue the PR closes, never from a commit: `SUBJECT=$
 ```
 BASE=$(node .claude/skills/kill-this/base.mjs --contained)
 git fetch origin "$BASE"
-PARENT_PR=$(gh pr view "$BASE" --json number -q .number)   # only when BASE is not main
+[ "$BASE" != main ] && PARENT_PR=$(gh pr view "$BASE" --json number -q .number)
 ```
 
 `base.mjs` prints the newest open pull request this branch was cut from, or `main` when there is none. If it exits non-zero, stop and print its stderr: it does not guess. **`BASE` is never `production`** — a deploy pointer is not a pull request base; if the script prints it, stop. `PARENT_PR` is used twice below, for Step 3.6's receipt row and Step 4.2's Summary line.

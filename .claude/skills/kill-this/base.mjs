@@ -108,21 +108,47 @@ function listOpenPrs() {
 
 const git = (...args) => spawnSync('git', args, { encoding: 'utf8' })
 
+/** Fetch `branch` into its remote-tracking ref, or refuse with git's own error. */
+function fetchBranch(branch) {
+  const fetch = git('fetch', 'origin', `+refs/heads/${branch}:refs/remotes/origin/${branch}`)
+  if (fetch.status !== 0) {
+    throw new Refusal(`base: couldn't fetch ${branch} from origin: ${text(fetch)}. Not guessing. Fix the fetch and run it again.`)
+  }
+}
+
+let mainFetched = false
+
+/** Only exit 1 is git's "no" for these two commands; anything else is a failure, not an answer. */
+function refuseUnless1(r, what) {
+  if (r.error || r.status !== 1) {
+    throw new Refusal(`base: ${what} failed: ${r.error ? r.error.message : text(r)}. Not guessing. Fix it and run it again.`)
+  }
+}
+
 /**
- * Fetched first, because a stale or missing local ref would hide a parent. The merge-base, not
- * "is the parent's tip an ancestor of HEAD": a parent that took a review fix after the cut has a
- * tip HEAD does not contain, but its merge-base with HEAD is still a commit `main` lacks.
+ * Fetched first, because a stale or missing local ref would hide a parent, and `origin/main` is
+ * fetched too, once, because a stale one makes a parent already merged look open. The merge-base,
+ * not "is the parent's tip an ancestor of HEAD": a parent that took a review fix after the cut has a
+ * tip HEAD does not contain, but its merge-base with HEAD is still a commit `main` lacks. Only
+ * git's exit 1 is a "no"; any other non-zero exit refuses.
  * @param {string} head
  * @returns {boolean}
  */
 function wasCutFrom(head) {
-  const fetch = git('fetch', 'origin', `+refs/heads/${head}:refs/remotes/origin/${head}`)
-  if (fetch.status !== 0) {
-    throw new Refusal(`base: couldn't fetch ${head} from origin: ${text(fetch)}. Not guessing. Fix the fetch and run it again.`)
+  if (!mainFetched) {
+    fetchBranch('main')
+    mainFetched = true
   }
+  fetchBranch(head)
   const mergeBase = git('merge-base', 'HEAD', `origin/${head}`)
-  if (mergeBase.status !== 0) return false
-  return git('merge-base', '--is-ancestor', mergeBase.stdout.trim(), 'origin/main').status !== 0
+  if (mergeBase.status !== 0) {
+    refuseUnless1(mergeBase, `git merge-base HEAD origin/${head}`)
+    return false
+  }
+  const onMain = git('merge-base', '--is-ancestor', mergeBase.stdout.trim(), 'origin/main')
+  if (onMain.status === 0) return false
+  refuseUnless1(onMain, 'git merge-base --is-ancestor against origin/main')
+  return true
 }
 
 if (process.argv[1]?.endsWith('base.mjs')) {

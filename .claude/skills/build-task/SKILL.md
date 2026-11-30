@@ -25,7 +25,8 @@ Haul run missed a standing rule about its branch and cut the wrong one.
 **Then cut the branch, before the gate list.** The walk cuts nothing; this skill does. The branch is
 `task/<issue>-<slug>`, the slug from the issue title.
 
-- **A branch matching `task/<issue>-*` already exists:** check it out and cut nothing. Do not
+- **You are already on a `task/*` branch the Branch gate accepts, or a branch matching
+  `task/<issue>-*` exists locally or on `origin`:** stay on it, or check it out, and cut nothing. Do not
   recompute the base; the run is a re-run, and any work already in its tree is committed below
   with the rest of the gate.
 - **Otherwise,** the working tree must be clean (`git status --porcelain` prints nothing), or stop
