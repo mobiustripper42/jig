@@ -1,6 +1,6 @@
 ---
 name: build-task
-description: Build a specced task through @test-writer and @implementer instead of coding it in the session. For any task that changes behavior and has a criterion the Proof slot can check, whatever its points, once the spec has been walked with the operator from this skill's task-spec.md and the branch is cut; Step 0 writes the spec into the issue. Replaces the prove / build / run-the-proof steps and ends by running /kill-this.
+description: Build a specced task through @test-writer and @implementer instead of coding it in the session. For any task that changes behavior and has a criterion the Proof slot can check, whatever its points, once the spec has been walked with the operator from this skill's task-spec.md; Step 0 cuts the branch and writes the spec into the issue. Replaces the prove / build / run-the-proof steps and ends by running /kill-this.
 ---
 
 You are the Lead. You do not write production code or tests in this skill. You check the spec, hand
@@ -21,6 +21,25 @@ operator runs `/its-alive`; several: ask, as it does), read its Next Steps, rest
 lot, and obey its standing rules from here on. Run in a fresh context on an issue whose spec is
 already written, this skill is the first thing that context does, and skipping the file is how a
 Haul run missed a standing rule about its branch and cut the wrong one.
+
+**Then cut the branch, before the gate list.** The walk cuts nothing; this skill does. The branch is
+`task/<issue>-<slug>`, the slug from the issue title.
+
+- **A branch matching `task/<issue>-*` already exists:** check it out and cut nothing. Do not
+  recompute the base; the run is a re-run, and any work already in its tree is committed below
+  with the rest of the gate.
+- **Otherwise,** the working tree must be clean (`git status --porcelain` prints nothing), or stop
+  and say what is in it. Run `node .claude/skills/kill-this/base.mjs`; it prints one branch, and if
+  it exits non-zero, stop and print its stderr. Then read the spec's `**Cut from:**` line, from the
+  issue body, or from the walked spec in this conversation when the body does not hold it yet:
+  - **It names `<cut-from>`, and `base.mjs` printed the same branch:** run the fetch-and-cut command
+    from `CLAUDE.md`'s Micro Workflow with `<cut-from>`.
+  - **It names `<cut-from>`, and `base.mjs` printed another, `<new-branch>`:** stop and cut
+    nothing. Print: `The spec says to cut from <cut-from>, but base.mjs now picks <new-branch>. Stopping. Update the spec's Cut from line, or tell me to go ahead with <cut-from>.`
+  - **There is no Cut from line** (a spec written before this rule): cut from what `base.mjs`
+    printed, and print: `This spec has no Cut from line. Cutting from <branch>, which base.mjs picked.`
+
+The Branch gate below checks the result.
 
 Abort with a one-line reason if any of these fail:
 

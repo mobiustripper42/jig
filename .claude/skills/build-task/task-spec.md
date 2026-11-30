@@ -13,7 +13,7 @@ removal checks are the second look, not the first. A task with a screen starts f
 before stop 1 the Lead opens its approved mockups (where they live is in `.claude/ui-context.md`)
 and the built screens it changes, and the Summary and the poker estimate are drafted from them, not from
 the code alone. Walk it in stops, one per reply, and wait for the operator's answer at each:
-  1. Summary and Job, together
+  1. Summary (with its Cut from line) and Job, together
   2. Acceptance criteria — each criterion leads with one plain sentence for the operator, and the
      precise version follows for the agents. A criterion that can't be said plainly isn't ready.
      Stop 2 isn't final until stop 3 is ruled on: its lines decide which criteria survive.
@@ -40,7 +40,13 @@ Every line in the sections below carries its source:
 -->
 
 ## Summary
-<!-- Three sentences, plain words: what changes, for whom, and the riskiest [Lead] call. -->
+<!-- Three sentences, plain words: what changes, for whom, and the riskiest [Lead] call.
+     Then the Cut from line, walked at stop 1 with the rest of the Summary:
+     **Cut from:** <branch> — <the newest open PR, main when none is open, or the operator's override>
+     It defaults to what `node .claude/skills/kill-this/base.mjs` prints; the operator can change it
+     here, before any code exists. During the walk, read code from that branch with
+     `git show origin/<cut-from>:<path>`, never from the checkout: the operator may be on another
+     branch, and nothing is cut until /build-task. -->
 
 ## Job
 <!-- One line. What changes for whom. -->
