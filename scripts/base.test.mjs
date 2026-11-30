@@ -306,6 +306,33 @@ describe('base.mjs', { timeout: 30_000 }, () => {
     expect(printed(r)).toBe('main')
   })
 
+  it("AC4: --contained when origin/main can't be resolved prints nothing, exits 1 and passes git's error to stderr", () => {
+    // Only "not an ancestor" means "not on main"; any other git failure is a reason, not an answer.
+    const b = bench()
+    pushBranch(b, 'task/4-a', 'main')
+    localBranch(b, 'task/5-b', 'task/4-a')
+    git(b.bare, 'update-ref', '-d', 'refs/heads/main')
+    git(b.dir, 'update-ref', '-d', 'refs/remotes/origin/main')
+    const r = run({ gh: fakeGh({ prs: [pr(4, 'task/4-a')] }), cwd: b.dir, args: ['--contained'] })
+    expect(r.code).toBe(1)
+    expect(r.stdout).toBe('')
+    expect(r.stderr).toContain('fatal:')
+    expect(r.stderr).toContain('main')
+  })
+
+  it('AC4: --contained does not choose a parent merged into main on origin after this checkout last fetched', () => {
+    // A stale origin/main would make the merged parent look unmerged; the script fetches main itself.
+    const b = bench()
+    pushBranch(b, 'task/4-a', 'main')
+    localBranch(b, 'task/5-b', 'task/4-a')
+    const other = elsewhere(b)
+    git(other, 'merge', '-q', '--no-ff', '-m', 'merge task/4-a', 'origin/task/4-a')
+    git(other, 'push', '-q', 'origin', 'main')
+    const r = run({ gh: fakeGh({ prs: [pr(4, 'task/4-a')] }), cwd: b.dir, args: ['--contained'] })
+    expect(r.code).toBe(0)
+    expect(printed(r)).toBe('main')
+  })
+
   it("AC5: when gh fails it passes gh's error to stderr, prints nothing on stdout and exits 1", () => {
     const fail = 'HTTP 401: Bad credentials (https://api.github.com/graphql)'
     const r = run({ gh: fakeGh({ fail }) })
