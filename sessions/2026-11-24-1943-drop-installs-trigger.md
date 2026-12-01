@@ -147,11 +147,13 @@ transcript: /home/eric/.claude/projects/-home-eric-jig/aa823fcc-9b0d-52be-a818-9
 
 **Next Steps:**
 
-_Saved 2026-11-29T01:10:00Z by /save-this._
+_Saved 2026-11-30T15:10:00Z by /save-this._
 
-**Next task:** issue #149, add the Rarity, risk and burden stop to the spec walk. The plan is the issue body and is not approved yet: present it and wait for a go. It's a docs and template task, so it uses the normal loop, not `/build-task`.
+**Next task:** spec issue 158 (retro splits a phase's days into dev and waiting on deploy). Not walked yet; start at the estimate and acceptance criteria, and decide the loop from whether the day split goes into a script with a test.
 
-**Open pull requests:** none — every pull request in `pr_numbers` is merged.
+**Open pull requests:**
+- PR #156 — A task's base comes from the newest open PR; /build-task cuts the branch — CI none reported — no review. Left unmerged on purpose for the Haul trial.
+- The rest of `pr_numbers` is merged.
 
 **Standing rules:**
 - A /build-task spec that balloons can be cut back to a normal-loop task: "we always have the 'just build it' option" (operator, 2026-10-18, after issue 91's readback grew it to 18 criteria).
@@ -162,14 +164,16 @@ _Saved 2026-11-29T01:10:00Z by /save-this._
 - No uncommitted files kept around; nothing in the workflow keeps a file uncommitted on purpose (operator, 2026-11-11, dropping Haul's Step 0 rule).
 - Specs are written on Fable while the subscription allows, otherwise on Opus. Opus is the `/build-task` Lead. The operator switches models by hand, out of habit, with no reminder and no decision record (operator, 2026-11-14: "too fluid" for a DEC).
 - Harvests are done ad hoc and sometimes need a little adjustment; no harvest skill (operator, 2026-11-20).
-- No syncs to the projects until the new `task-spec.md` lands (issue #149). Then one round to Centerline, Muster, Haul and Sheepdog. Soundings waits for its reboot (operator, 2026-11-26: "we will do that once the new task-spec is ready").
+- Soundings is not synced until its reboot (operator, 2026-11-26).
+- PR #156 stays unmerged until the Haul trial on Phase 3 tasks 3.1 and 3.2 is done; then fold any fixes in, merge, and sync (operator, 2026-11-30: "build, run a trial, then merge and sync"). Issue 157 is built after the trial, so `task-spec.md` doesn't change under it.
+- A thread that gets an issue leaves the parking lot; the issue is its home (operator, 2026-11-30).
+- When the length analysis is re-run: Muster keeps its ~300 guideline and ~800 review flag on purpose, as a kind of control. The 8 dormant repos keep the 200 rule until each is rebooted (operator, 2026-11-23).
 
-**Parking lot:**
-1. Remove `/sample` (issue #150)
+**Parking lot:** nothing.
 
 **Carry-over:**
-- Issue #149's body holds the final stop rules, harvested from six trial specs (Haul 272, 262, 263; Muster 1295, 1236, 1238, 1279). Issue #148 holds the background and closes once #149 ships. `/build-task` Step 0 already refuses a blank section, so the new section needs no gate change.
-- Muster and Haul sessions are still running the stop 3 paste-in from issue #148 until the sync brings the template.
-- When the length analysis is re-run: Muster keeps its ~300 guideline and ~800 review flag on purpose, as a kind of control. The 8 dormant repos keep the 200 rule until each is rebooted (operator, 2026-11-23).
+- Haul trial state: draft PR 280 (`feature/csa-build` → `main`) is open, and `node ~/jig/.claude/skills/kill-this/base.mjs` from `~/haul` printed `feature/csa-build`. Haul sessions get the trial paste-in (cut from base.mjs's pick; `/kill-this` BASE from `--contained`). jig's checkout must stay on `task/153-base-from-newest-pr` for the script path to work.
+- Haul's session holds a standing rule ("a setting's value is never questioned") until issue 157 ships, and was asked to add a `## Never silently` section (CSA payments) to its own context file.
+- Open jig issues from this window: 154 (fleet merge settings; Centerline and Sheepdog still allow squash), 155 (VPS vs cloud research), 157 (settings rule), 158 (deploy label and day split).
 
 **Context:**
