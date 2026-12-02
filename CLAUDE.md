@@ -104,7 +104,7 @@ Two things the gate cannot check, which is why they are here:
 - One branch per task: `task/X.Y-short-description`, or `task/<issue>-short-description` for a task with no plan row. Pull request title references the issue: `closes #N`.
 - `/kill-this` opens the pull request. Self-merge after review unless a stakeholder needs to look.
 - Never two open pull requests with migrations on the same table.
-- **Every task builds on the newest open pull request, or on `main` when none is open.** `node .claude/skills/kill-this/base.mjs` says which, and the plan's or spec's Cut from line can override it.
+- **Every task builds on the newest open pull request, or on `main` when none is open.** `node .claude/skills/kill-this/base.mjs` says which, and the plan's or spec's Cut from line can override it. If the newest open pull request migrates a table this task also migrates, merge it first; `base.mjs` then picks the next.
 - A feature that ships across several pull requests and isn't releasable on its own gets a `feature/<name>` branch off `main`, with a draft pull request into `main` opened when the branch is made. The draft is how the workflow sees the feature; it sits outside the task loop and is merged by hand when the feature is done.
 - Merge with a merge commit, never squash or rebase: either rewrites a parent's commits, and every pull request stacked on it then carries the originals.
 - **Never rebase a task branch that already has commits on origin.** If `main` advanced, leave it — GitHub's "Update branch" handles it at merge. Rebasing rewrites remote history and needs a force-push.
