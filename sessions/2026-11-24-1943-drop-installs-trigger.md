@@ -184,7 +184,7 @@ transcript: /home/eric/.claude/projects/-home-eric-jig/aa823fcc-9b0d-52be-a818-9
 **PR:** [PR #164](https://github.com/mobiustripper42/jig/pull/164)
 **Points:** 2
 **Branch:** task/158-retro-deploy-days
-**Opened at:** 2026-12-03T05:40:00Z
+**Opened at:** 2026-12-03T05:37:48Z
 
 **Next Steps:**
 
