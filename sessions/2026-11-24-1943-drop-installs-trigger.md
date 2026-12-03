@@ -174,9 +174,9 @@ transcript: /home/eric/.claude/projects/-home-eric-jig/aa823fcc-9b0d-52be-a818-9
 
 **Next Steps:**
 
-_Saved 2026-12-03T04:21:50Z by /save-this._
+_Saved 2026-12-03T04:58:22Z by /save-this._
 
-**Next task:** issue 159 — spec written to issue 159; run `/build-task`. Cut from `main`.
+**Next task:** issue 158 — Retro splits a phase's days into dev and waiting on deploy; normal loop (proposed, from the last save's order).
 
 **Open pull requests:** none — every pull request in `pr_numbers` is merged.
 
@@ -195,10 +195,11 @@ _Saved 2026-12-03T04:21:50Z by /save-this._
 
 **Parking lot:**
 1. Changed-signature routing after readback
+2. Hostname:port still matches LINE_CITATION
 
 **Carry-over:**
-- Issue 159's walk widened the match past the issue text: a bare filename (`keep-tape.mjs:56`) counts, no `/` needed, and the check is not gated on `isClaim`. The ✗ header changes from "dead reference(s)" to "reference(s) to fix". The original request is kept as an issue comment.
-- Issue 159 rollout: Muster has 3 to convert on its next sync; Haul's were fixed under Haul issue 301. Recount on each `origin/main` before trusting those numbers.
-- After 159: 158 (retro day split, normal loop), 154 (fleet merge settings), 155 (research; needs the operator's VPS bill and plan, plus a cloud trial).
+- Issue 159 (PR 163, merged) rollout: every project's `verify` gains the line-number check on its next sync. Muster has 3 citations to convert; Haul's were fixed under Haul issue 301. Recount on each `origin/main` before trusting those numbers.
+- `LINE_CITATION` still matches a dotted host with a port (`api.example.com:443`), accepted under the spec's Fallback; a sync that goes red on one is parking lot 2.
+- After 158: 154 (fleet merge settings), 155 (research; needs the operator's VPS bill and plan, plus a cloud trial).
 
 **Context:**
