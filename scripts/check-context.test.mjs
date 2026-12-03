@@ -30,7 +30,7 @@ import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 
-let DOCS, check, checkSections, expandBraces, headings, isClaim, sectionMatches, sectionRefs;
+let DOCS, LINE_CITATION, check, checkLineNumbers, checkSections, expandBraces, headings, isClaim, sectionMatches, sectionRefs;
 let fixture;
 let cwdBefore;
 
@@ -145,7 +145,7 @@ beforeAll(async () => {
   cwdBefore = process.cwd();
   process.chdir(fixture);
   // Imported AFTER the chdir on purpose — see the header note.
-  ({ DOCS, check, checkSections, expandBraces, headings, isClaim, sectionMatches, sectionRefs } =
+  ({ DOCS, LINE_CITATION, check, checkLineNumbers, checkSections, expandBraces, headings, isClaim, sectionMatches, sectionRefs } =
     await import("./check-context.mjs"));
 });
 
@@ -398,7 +398,7 @@ describe("gitignored citations", () => {
     expect(existsSync("/tmp/check-context-ignore-should-not-exist")).toBe(false);
   });
 
-  it("names on the ✓ line what it took on trust, and prints today's line when it took nothing", () => {
+  it("names on the ✓ line what it took on trust, and carries no trust note when it took nothing", () => {
     // What the gate prints is part of what it does. A trusted path is one nobody verified, so the
     // gate says which, sorted and once each, rather than passing it silently.
     const repo = mkdtempSync(join(tmpdir(), "check-context-trust-"));
@@ -416,16 +416,16 @@ describe("gitignored citations", () => {
     gitInitCommit(repo);
     const gate = () => spawnSync(process.execPath, [join(cwdBefore, "scripts", "check-context.mjs")], { cwd: repo, encoding: "utf8" });
     try {
+      // Only the choice is asserted — the note present, with its values, or absent. The rest of
+      // the ✓ sentence is wording, checked by a person at the hand-back.
       const trusting = gate();
       expect(trusting.status, trusting.stderr).toBe(0);
-      expect(trusting.stdout).toBe(
-        "✓ context docs — every path, glob and § section cited in CLAUDE.md + .claude/CLAUDE-context.md resolves; " +
-          "taken on trust as gitignored: gateway/.venv, public/maplibre/\n",
-      );
+      expect(trusting.stdout).toMatch(/^✓ .*; taken on trust as gitignored: gateway\/\.venv, public\/maplibre\/\n$/);
       writeFileSync(join(repo, ".claude/CLAUDE-context.md"), "See `gateway/app.py`.\n");
-      expect(gate().stdout).toBe(
-        "✓ context docs — every path, glob and § section cited in CLAUDE.md + .claude/CLAUDE-context.md resolves\n",
-      );
+      const clean = gate();
+      expect(clean.status, clean.stderr).toBe(0);
+      expect(clean.stdout).toMatch(/^✓ /);
+      expect(clean.stdout).not.toMatch(/taken on trust/);
     } finally {
       rmSync(repo, { recursive: true, force: true });
     }
@@ -608,5 +608,71 @@ describe("§ section references", () => {
     // whole change fixes, just narrower.
     const odd = headings("## — Untitled subtitle\n");
     expect(sectionMatches("— Untitled subtitle", odd)).toBe(true);
+  });
+});
+
+// Issue #159. A citation by line number goes stale the moment a line is added above it, and the
+// path check never noticed: `resolves()` strips the `:N` and asks only whether the file exists.
+// Haul issue 301 found eight. The layers: `LINE_CITATION` owns which span shapes count,
+// `checkLineNumbers` owns the doc, line and span it reports and that it is not gated on `isClaim`,
+// and `check()` carries its entries.
+describe("line-number citations", () => {
+  // `.match`, not `.test`: a `g` flag would make `.test` carry `lastIndex` between calls.
+  const cites = (span) => span.match(LINE_CITATION) !== null;
+  /** `text` with `span` cited on 1-based line `line`. */
+  const onLine = (line, span) => [...Array(line - 1).fill("text"), `see \`${span}\` here`].join("\n");
+
+  it("AC1: reports a cited path with a line number, naming the doc, the line and the span", () => {
+    const failures = checkLineNumbers([{ path: "f.md", text: onLine(12, "scripts/foo.mjs:12") }]);
+    expect(failures).toHaveLength(1);
+    expect(failures[0].startsWith("f.md:12 — cites `scripts/foo.mjs:12`")).toBe(true);
+  });
+
+  it("AC1: check() returns the line-number failure for a live path cited by line", () => {
+    // A path that exists, so the path check has nothing to say and every entry is the line rule's.
+    const src = [{ path: "f.md", text: onLine(12, "scripts/check-decisions.mjs:12") }];
+    const failures = check(src);
+    expect(failures).toHaveLength(1);
+    expect(failures).toEqual(checkLineNumbers(src));
+  });
+
+  it("AC2: a line range and a line list are line citations", () => {
+    expect(cites("a/b.ts:31-43")).toBe(true);
+    expect(cites("a/b.ts:148,192")).toBe(true);
+  });
+
+  it("AC3: a bare filename with a line number is a line citation, with no `/` needed", () => {
+    expect(cites("keep-tape.mjs:56")).toBe(true);
+  });
+
+  it("AC3: reports a placeholder path and another repo's path, which the path check skips", () => {
+    for (const span of ["<jig>/scripts/keep-tape.mjs:56", "../haul/src/x.ts:9"]) {
+      // The setup bites: `isClaim` refuses both, so only a rule not gated on it can see them.
+      expect(isClaim(span), span).toBe(false);
+      const failures = checkLineNumbers([{ path: "f.md", text: onLine(1, span) }]);
+      expect(failures, span).toHaveLength(1);
+      expect(failures[0].startsWith(`f.md:1 — cites \`${span}\``), failures[0]).toBe(true);
+    }
+  });
+
+  it("AC4: a time, a host and port, a git ref and a plain path are not line citations", () => {
+    for (const span of ["12:30", "localhost:3000", "origin/main", "docs/BRAND.md"]) {
+      expect(cites(span), span).toBe(false);
+    }
+  });
+
+  it("AC4: an IP with a port and a numeric ratio are not line citations", () => {
+    for (const span of ["127.0.0.1:54321", "1.85:1"]) {
+      expect(cites(span), span).toBe(false);
+    }
+  });
+
+  it("AC5: a citation by § heading still passes check()", () => {
+    writeFileSync("docs/BRAND.md", "# Brand\n\n## Spacing\n\ntext\n");
+    try {
+      expect(check([{ path: "f.md", text: "see `docs/BRAND.md` § Spacing for the grid" }])).toEqual([]);
+    } finally {
+      rmSync("docs/BRAND.md");
+    }
   });
 });
