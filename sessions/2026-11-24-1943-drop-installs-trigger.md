@@ -147,13 +147,11 @@ transcript: /home/eric/.claude/projects/-home-eric-jig/aa823fcc-9b0d-52be-a818-9
 
 **Next Steps:**
 
-_Saved 2026-11-30T15:10:00Z by /save-this._
+_Saved 2026-12-02T18:00:00Z by /save-this._
 
-**Next task:** spec issue 158 (retro splits a phase's days into dev and waiting on deploy). Not walked yet; start at the estimate and acceptance criteria, and decide the loop from whether the day split goes into a script with a test.
+**Next task:** issues 160 (Job before Summary), 157 (settings sentence) and 161 (Removal check covers changed signatures) together, in one branch and one pull request. Normal loop: all prose, proof `npm run verify`. The plan is not approved yet: present it with its Cut from line and wait for a go.
 
-**Open pull requests:**
-- PR #156 — A task's base comes from the newest open PR; /build-task cuts the branch — CI none reported — no review. Left unmerged on purpose for the Haul trial.
-- The rest of `pr_numbers` is merged.
+**Open pull requests:** none — every pull request in `pr_numbers` is merged.
 
 **Standing rules:**
 - A /build-task spec that balloons can be cut back to a normal-loop task: "we always have the 'just build it' option" (operator, 2026-10-18, after issue 91's readback grew it to 18 criteria).
@@ -165,15 +163,15 @@ _Saved 2026-11-30T15:10:00Z by /save-this._
 - Specs are written on Fable while the subscription allows, otherwise on Opus. Opus is the `/build-task` Lead. The operator switches models by hand, out of habit, with no reminder and no decision record (operator, 2026-11-14: "too fluid" for a DEC).
 - Harvests are done ad hoc and sometimes need a little adjustment; no harvest skill (operator, 2026-11-20).
 - Soundings is not synced until its reboot (operator, 2026-11-26).
-- PR #156 stays unmerged until the Haul trial on Phase 3 tasks 3.1 and 3.2 is done; then fold any fixes in, merge, and sync (operator, 2026-11-30: "build, run a trial, then merge and sync"). Issue 157 is built after the trial, so `task-spec.md` doesn't change under it.
 - A thread that gets an issue leaves the parking lot; the issue is its home (operator, 2026-11-30).
 - When the length analysis is re-run: Muster keeps its ~300 guideline and ~800 review flag on purpose, as a kind of control. The 8 dormant repos keep the 200 rule until each is rebooted (operator, 2026-11-23).
+- Sync Haul (and the others) before Haul starts a new issue; Haul merges PR 307 before PR 308 (operator, 2026-12-02: "i'll make sure i sync before haul starts a new issue").
 
 **Parking lot:** nothing.
 
 **Carry-over:**
-- Haul trial state: draft PR 280 (`feature/csa-build` → `main`) is open, and `node ~/jig/.claude/skills/kill-this/base.mjs` from `~/haul` printed `feature/csa-build`. Haul sessions get the trial paste-in (cut from base.mjs's pick; `/kill-this` BASE from `--contained`). jig's checkout must stay on `task/153-base-from-newest-pr` for the script path to work.
-- Haul's session holds a standing rule ("a setting's value is never questioned") until issue 157 ships, and was asked to add a `## Never silently` section (CSA payments) to its own context file.
-- Open jig issues from this window: 154 (fleet merge settings; Centerline and Sheepdog still allow squash), 155 (VPS vs cloud research), 157 (settings rule), 158 (deploy label and day split).
+- PR 156 merged at `cc223c0`; the Haul trial passed every case (3.1 into the feature branch, 3.2 after a merge, 3.3 stacked on 3.2 through a review fix to 3.2). Haul PR 280 is the `feature/csa-build` draft; PRs 307 and 308 are open and stacked.
+- Issue 160 and 157 both edit `.claude/skills/build-task/task-spec.md`'s header: stop 1 becomes "Job and Summary (with its Cut from line), together: the Job line first", and `## Job` moves above the extended `## Summary`. 161 edits `.claude/agents/test-writer.md` (Removal check) and `/build-task` Step 1.
+- After the sync: 158 (retro day split), 159 (line-number gate; Muster has 3 citations to convert, Haul's were fixed under Haul issue 301), 154 (fleet merge settings), 155 (research).
 
 **Context:**
