@@ -160,9 +160,9 @@ transcript: /home/eric/.claude/projects/-home-eric-jig/aa823fcc-9b0d-52be-a818-9
 
 **Next Steps:**
 
-_Saved 2026-12-03T02:00:00Z by /save-this._
+_Saved 2026-12-03T04:21:50Z by /save-this._
 
-**Next task:** issue 159 (context files cite headings or names, never line numbers; `check:context` fails a line number). It goes through `/build-task`: walk the spec from `task-spec.md`, which now opens with Job before Summary. Cut from `main` unless a PR is open.
+**Next task:** issue 159 — spec written to issue 159; run `/build-task`. Cut from `main`.
 
 **Open pull requests:** none — every pull request in `pr_numbers` is merged.
 
@@ -183,8 +183,8 @@ _Saved 2026-12-03T02:00:00Z by /save-this._
 1. Changed-signature routing after readback
 
 **Carry-over:**
-- PR 162 (issues 160, 157, 161) merged and was synced to centerline, haul, muster and sheepdog. The parked item is @code-review's open finding: Step 1's sort rule, the `Removes:` definition, write-mode item 8 and Step 3's edited-test exemption still cover removals only.
-- Issue 159 rollout: jig's own `its-dead/SKILL.md` citation of `scripts/keep-tape.mjs:56` is fixed in the task. Muster has 3 to convert on the next sync. Haul's were fixed under Haul issue 301. Re-count on each `origin/main` before trusting those numbers.
+- Issue 159's walk widened the match past the issue text: a bare filename (`keep-tape.mjs:56`) counts, no `/` needed, and the check is not gated on `isClaim`. The ✗ header changes from "dead reference(s)" to "reference(s) to fix". The original request is kept as an issue comment.
+- Issue 159 rollout: Muster has 3 to convert on its next sync; Haul's were fixed under Haul issue 301. Recount on each `origin/main` before trusting those numbers.
 - After 159: 158 (retro day split, normal loop), 154 (fleet merge settings), 155 (research; needs the operator's VPS bill and plan, plus a cloud trial).
 
 **Context:**
