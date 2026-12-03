@@ -5,7 +5,7 @@ branch: task/drop-installs-trigger
 started: 2026-11-24T19:43:54Z
 ended:
 points:
-pr_numbers: [142, 143, 144, 145, 146, 147, 151, 152, 156]
+pr_numbers: [142, 143, 144, 145, 146, 147, 151, 152, 156, 162]
 status: open
 transcript: /home/eric/.claude/projects/-home-eric-jig/aa823fcc-9b0d-52be-a818-975758c4d468.jsonl
 ---
@@ -144,6 +144,19 @@ transcript: /home/eric/.claude/projects/-home-eric-jig/aa823fcc-9b0d-52be-a818-9
 **Points:** 5
 **Branch:** task/153-base-from-newest-pr
 **Opened at:** 2026-11-30T03:55:36Z
+
+## Task 10: Spec walk: Job first, settings are examples, Removal check covers changed signatures
+
+**Completed:**
+- `.claude/skills/build-task/task-spec.md`: stop 1 is Job then Summary, and `## Job` sits above `## Summary` (issue 160). The settings sentence is in the header (issue 157). The Lead's own test search covers changed signatures.
+- `.claude/agents/test-writer.md`: the readback Removal check lists tests that call a changed signature, with retarget, delete or `?` (issue 161).
+- `.claude/skills/build-task/SKILL.md`: Step 1's description, its exit condition (`called by no test`), and the receipt's `removals` row.
+
+**Code review:** @code-review 4 findings. 3 were fixed. One is open for the operator: routing after readback (the Step 1 sort, the `Removes:` definition, write-mode item 8, Step 3's exemption) still covers removals only.
+**PR:** [PR #162](https://github.com/mobiustripper42/jig/pull/162)
+**Points:** 3
+**Branch:** task/160-spec-walk-fixes
+**Opened at:** 2026-12-02T20:05:00Z
 
 **Next Steps:**
 
