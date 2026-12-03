@@ -5,7 +5,7 @@ branch: task/drop-installs-trigger
 started: 2026-11-24T19:43:54Z
 ended:
 points:
-pr_numbers: [142, 143, 144, 145, 146, 147, 151, 152, 156, 162]
+pr_numbers: [142, 143, 144, 145, 146, 147, 151, 152, 156, 162, 163]
 status: open
 transcript: /home/eric/.claude/projects/-home-eric-jig/aa823fcc-9b0d-52be-a818-975758c4d468.jsonl
 ---
@@ -157,6 +157,20 @@ transcript: /home/eric/.claude/projects/-home-eric-jig/aa823fcc-9b0d-52be-a818-9
 **Points:** 3
 **Branch:** task/160-spec-walk-fixes
 **Opened at:** 2026-12-02T20:05:00Z
+
+## Task 11: Context files cite headings or names, never line numbers; check:context fails a line number
+
+**Completed:**
+- `scripts/check-context.mjs`: new `LINE_CITATION` and `checkLineNumbers()`; `check()` includes them; ✗ header and ✓ line reworded (issue 159).
+- `scripts/check-context.test.mjs`: 8 new line-number tests; the ✓-line test retargeted to assert only the trust-note choice.
+- `.claude/skills/its-dead/SKILL.md`: cites `PLAIN` by name, not by line.
+- Built through `/build-task`: 2 readback rounds, 1 implementer round, test lock intact.
+
+**Code review:** @code-review 2 findings. The IP/ratio false positive was fixed through a review route (test-writer, then implementer). Line:column citations left to the Fallback. Dotted host with port (`api.example.com:443`) still matches, accepted under the Fallback.
+**PR:** [PR #163](https://github.com/mobiustripper42/jig/pull/163)
+**Points:** 3
+**Branch:** task/159-context-line-citations
+**Opened at:** 2026-12-03T04:47:44Z
 
 **Next Steps:**
 
