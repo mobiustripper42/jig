@@ -5,7 +5,7 @@ branch: task/drop-installs-trigger
 started: 2026-11-24T19:43:54Z
 ended:
 points:
-pr_numbers: [142, 143, 144, 145, 146, 147, 151, 152, 156, 162, 163]
+pr_numbers: [142, 143, 144, 145, 146, 147, 151, 152, 156, 162, 163, 164]
 status: open
 transcript: /home/eric/.claude/projects/-home-eric-jig/aa823fcc-9b0d-52be-a818-975758c4d468.jsonl
 ---
@@ -171,6 +171,20 @@ transcript: /home/eric/.claude/projects/-home-eric-jig/aa823fcc-9b0d-52be-a818-9
 **Points:** 0 (unpointed)
 **Branch:** task/159-context-line-citations
 **Opened at:** 2026-12-03T04:47:44Z
+
+## Task 12: Retro splits a phase's days into dev and waiting on deploy
+
+**Completed:**
+- `.claude/skills/retro/SKILL.md`: Step 2 adds `dev_end_iso`, `dev_days` and `waiting_days`, with the split on the numbers line; Step 3 puts it in the Days cell, with the header unchanged (issue 158).
+- `.claude/skills/start-phase/SKILL.md`: `deploy` joins the required labels.
+- `scaffold/docs/RETROSPECTIVES.md`: the template numbers line shows the optional split.
+- Normal loop: prose only, so the Proof slot doesn't apply. The deploy share of points was cut.
+
+**Code review:** @code-review: 5 cleanup findings. Closed-issue trigger and 0-waiting wording fixed. All-deploy phase, won't-do close skew and rounding left alone, for the reasons in the PR.
+**PR:** [PR #164](https://github.com/mobiustripper42/jig/pull/164)
+**Points:** 2
+**Branch:** task/158-retro-deploy-days
+**Opened at:** 2026-12-03T05:40:00Z
 
 **Next Steps:**
 
