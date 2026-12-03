@@ -160,9 +160,9 @@ transcript: /home/eric/.claude/projects/-home-eric-jig/aa823fcc-9b0d-52be-a818-9
 
 **Next Steps:**
 
-_Saved 2026-12-02T18:00:00Z by /save-this._
+_Saved 2026-12-03T02:00:00Z by /save-this._
 
-**Next task:** issues 160 (Job before Summary), 157 (settings sentence) and 161 (Removal check covers changed signatures) together, in one branch and one pull request. Normal loop: all prose, proof `npm run verify`. The plan is not approved yet: present it with its Cut from line and wait for a go.
+**Next task:** issue 159 (context files cite headings or names, never line numbers; `check:context` fails a line number). It goes through `/build-task`: walk the spec from `task-spec.md`, which now opens with Job before Summary. Cut from `main` unless a PR is open.
 
 **Open pull requests:** none — every pull request in `pr_numbers` is merged.
 
@@ -178,13 +178,13 @@ _Saved 2026-12-02T18:00:00Z by /save-this._
 - Soundings is not synced until its reboot (operator, 2026-11-26).
 - A thread that gets an issue leaves the parking lot; the issue is its home (operator, 2026-11-30).
 - When the length analysis is re-run: Muster keeps its ~300 guideline and ~800 review flag on purpose, as a kind of control. The 8 dormant repos keep the 200 rule until each is rebooted (operator, 2026-11-23).
-- Sync Haul (and the others) before Haul starts a new issue; Haul merges PR 307 before PR 308 (operator, 2026-12-02: "i'll make sure i sync before haul starts a new issue").
 
-**Parking lot:** nothing.
+**Parking lot:**
+1. Changed-signature routing after readback
 
 **Carry-over:**
-- PR 156 merged at `cc223c0`; the Haul trial passed every case (3.1 into the feature branch, 3.2 after a merge, 3.3 stacked on 3.2 through a review fix to 3.2). Haul PR 280 is the `feature/csa-build` draft; PRs 307 and 308 are open and stacked.
-- Issue 160 and 157 both edit `.claude/skills/build-task/task-spec.md`'s header: stop 1 becomes "Job and Summary (with its Cut from line), together: the Job line first", and `## Job` moves above the extended `## Summary`. 161 edits `.claude/agents/test-writer.md` (Removal check) and `/build-task` Step 1.
-- After the sync: 158 (retro day split), 159 (line-number gate; Muster has 3 citations to convert, Haul's were fixed under Haul issue 301), 154 (fleet merge settings), 155 (research).
+- PR 162 (issues 160, 157, 161) merged and was synced to centerline, haul, muster and sheepdog. The parked item is @code-review's open finding: Step 1's sort rule, the `Removes:` definition, write-mode item 8 and Step 3's edited-test exemption still cover removals only.
+- Issue 159 rollout: jig's own `its-dead/SKILL.md` citation of `scripts/keep-tape.mjs:56` is fixed in the task. Muster has 3 to convert on the next sync. Haul's were fixed under Haul issue 301. Re-count on each `origin/main` before trusting those numbers.
+- After 159: 158 (retro day split, normal loop), 154 (fleet merge settings), 155 (research; needs the operator's VPS bill and plan, plus a cloud trial).
 
 **Context:**
