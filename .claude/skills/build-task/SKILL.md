@@ -94,9 +94,9 @@ not), **Questions**, an **Interface check**, a **Reuse check** (existing code th
 does something the spec would build, and anything the spec describes in more than one place
 without naming one shared home for it), and a **Removal check** (every test that uses something
 the spec removes or renames, and every test that calls an existing name whose signature the spec
-changes). An Interfaces entry reported NOT FOUND and not marked new
-is a question. If Assumptions, Questions and the Reuse check are empty, and the Removal check is
-`None` or holds only `used by no test` and `called by no test`, go to Step 2.
+changes). An Interfaces entry reported NOT FOUND and not marked new is a question. If
+Assumptions, Questions and the Reuse check are empty, and the Removal check is `None` or holds
+only `used by no test` and `called by no test`, go to Step 2.
 
 Sort each item, and write every one you accept into the section of the issue it belongs to
 (`gh issue edit <N> --body-file`). An answer that lives only in this conversation is invisible to
@@ -275,7 +275,7 @@ Print it every time, before the hand-back, and append it to the pull request bod
 /build-task receipt — issue #<N>
   readback      — <rounds>, <questions asked>
   settled       — none | <n>, word for word in the pull request body
-  removals      — none | each removed thing the Removal check searched, with its tests or "used by no test"
+  removals      — none | each removed thing or changed signature the Removal check searched, with its tests or "used by no test" / "called by no test"
   test-writer   — <tests> tests across <criteria> criteria
   stubs         — <n> written, <n> left as stubs, <n> tests passing beside a partner
   implementer   — <rounds> rounds, <stops> stops (a run started again after a Stop counts it)
