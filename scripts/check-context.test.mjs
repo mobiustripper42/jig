@@ -661,6 +661,12 @@ describe("line-number citations", () => {
     }
   });
 
+  it("AC4: an IP with a port and a numeric ratio are not line citations", () => {
+    for (const span of ["127.0.0.1:54321", "1.85:1"]) {
+      expect(cites(span), span).toBe(false);
+    }
+  });
+
   it("AC5: a citation by § heading still passes check()", () => {
     writeFileSync("docs/BRAND.md", "# Brand\n\n## Spacing\n\ntext\n");
     try {
