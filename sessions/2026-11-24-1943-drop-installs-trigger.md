@@ -168,7 +168,7 @@ transcript: /home/eric/.claude/projects/-home-eric-jig/aa823fcc-9b0d-52be-a818-9
 
 **Code review:** @code-review 2 findings. The IP/ratio false positive was fixed through a review route (test-writer, then implementer). Line:column citations left to the Fallback. Dotted host with port (`api.example.com:443`) still matches, accepted under the Fallback.
 **PR:** [PR #163](https://github.com/mobiustripper42/jig/pull/163)
-**Points:** 3
+**Points:** 0 (unpointed)
 **Branch:** task/159-context-line-citations
 **Opened at:** 2026-12-03T04:47:44Z
 
