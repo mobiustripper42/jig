@@ -93,9 +93,10 @@ It returns five sections: **Assumptions** (things it would have to decide that t
 not), **Questions**, an **Interface check**, a **Reuse check** (existing code that already
 does something the spec would build, and anything the spec describes in more than one place
 without naming one shared home for it), and a **Removal check** (every test that uses something
-the spec removes or renames). An Interfaces entry reported NOT FOUND and not marked new
+the spec removes or renames, and every test that calls an existing name whose signature the spec
+changes). An Interfaces entry reported NOT FOUND and not marked new
 is a question. If Assumptions, Questions and the Reuse check are empty, and the Removal check is
-`None` or holds only `used by no test`, go to Step 2.
+`None` or holds only `used by no test` and `called by no test`, go to Step 2.
 
 Sort each item, and write every one you accept into the section of the issue it belongs to
 (`gh issue edit <N> --body-file`). An answer that lives only in this conversation is invisible to
