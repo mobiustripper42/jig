@@ -432,11 +432,12 @@ export function checkSections(sources) {
  * strips the `:N` and asks only whether the file exists, so nothing noticed (Haul issue 301 found
  * eight).
  *
- * Anchored to the whole span and needing a `.ext` before the colon, so `12:30`, `localhost:3000`
- * and a plain path stay quiet. No `/` is required: `keep-tape.mjs:56` drifts the same way. No `g`
- * flag, so `.match` and `.test` carry no `lastIndex` between calls.
+ * Anchored to the whole span and needing a `.ext` before the colon, with the extension starting
+ * with a letter, so `12:30`, `localhost:3000`, `127.0.0.1:54321`, `1.85:1` and a plain path stay
+ * quiet. No `/` is required: `keep-tape.mjs:56` drifts the same way. No `g` flag, so `.match` and
+ * `.test` carry no `lastIndex` between calls.
  */
-export const LINE_CITATION = /^[^\s`]*\.[A-Za-z0-9]+:\d+(?:[-,]\d+)*$/
+export const LINE_CITATION = /^[^\s`]*\.[A-Za-z][A-Za-z0-9]*:\d+(?:[-,]\d+)*$/
 
 /**
  * A separate pass beside the § check, and NOT gated on `isClaim`: a placeholder path
