@@ -18,7 +18,8 @@
  * `git archive` into a scratch directory, and drift compares the two exports.
  *
  * It also reads each jig repo's GitHub merge settings with `gh api repos/<owner>/<repo>`. Stacked pull
- * requests stay clean only with merge commits and delete-on-merge (DEC-J042), and a repo that allows
+ * requests stay clean only with merge commits (DEC-J042), and retargeting a child after its parent
+ * merges needs the branch deleted on merge. A repo that allows
  * squash or rebase reads clean on drift. A wrong setting, or one that could not be read, puts the repo
  * on the not-clean list: a check that cannot run never reports clean.
  *
