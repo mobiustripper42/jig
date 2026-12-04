@@ -279,6 +279,8 @@ describe('fleet', { timeout: 30_000 }, () => {
 
 /** What a repo's line says after its name and sha, split on the separator between its parts. */
 const parts = (l) => l.replace(/^ {2}\S+\s+[0-9a-f]{7,}\s{2}/, '').split(' · ')
+/** The Wording line printed once after the repo lines when any setting is wrong. */
+const FOOTER = 'merge settings: change them on GitHub under Settings → General → Pull Requests'
 
 /**
  * Issue 154: stacked pull requests stay clean only with merge commits (DEC-J042), and retargeting a
@@ -288,11 +290,16 @@ const parts = (l) => l.replace(/^ {2}\S+\s+[0-9a-f]{7,}\s{2}/, '').split(' · ')
 describe('fleet — merge settings (issue 154)', { timeout: 30_000 }, () => {
   it('AC1: a repo with every setting right reads as today, origin over https', () => {
     const b = bench()
-    repo(b, 'jig', JIG)
+    const jig = repo(b, 'jig', JIG)
     repo(b, 'r', onJig(), { origin: 'https://github.com/o/r.git' })
     const { out, code, calls } = fleet(b)
     expect(calls).toContain('api repos/o/r')
     expect(line(out, 'r')).toMatch(/^ {2}r {2}[0-9a-f]{7,} {2}nothing differs$/)
+    const sha = git(jig, 'rev-parse', '--short', 'origin/main')
+    expect(out.split('\n')).toContain(
+      `fleet — every repo beside jig, origin/main against jig origin/main ${sha}, and its merge settings`,
+    )
+    expect(out).not.toContain(FOOTER)
     expect(code).toBe(0)
   })
 
@@ -316,6 +323,16 @@ describe('fleet — merge settings (issue 154)', { timeout: 30_000 }, () => {
     expect(line(out, 'alpha')).toMatch(/^ {2}alpha {2}[0-9a-f]{7,} {2}allow_squash_merge → false$/)
     expect(out).not.toMatch(/^── alpha ──$/m)
     expect(code).toBe(1)
+  })
+
+  it('AC2: the merge-settings footer prints once, however many repos are flagged', () => {
+    const b = bench()
+    repo(b, 'jig', JIG)
+    repo(b, 'alpha', onJig())
+    repo(b, 'beta', onJig())
+    const squash = { ...RIGHT, allow_squash_merge: true }
+    const { out } = fleet(b, { 'o/alpha': squash, 'o/beta': squash })
+    expect(out.split('\n').filter((l) => l === FOOTER)).toHaveLength(1)
   })
 
   it("AC2: a squash flag sits beside drift's count on the repo's one line", () => {
@@ -373,8 +390,7 @@ describe('fleet — merge settings (issue 154)', { timeout: 30_000 }, () => {
     repo(b, 'jig', JIG)
     repo(b, 'alpha', onJig())
     const { out, code } = fleet(b, { 'o/alpha': 'fail' })
-    expect(line(out, 'alpha')).toContain('settings not read: gh failed')
-    expect(line(out, 'alpha')).not.toMatch(/nothing differs/)
+    expect(parts(line(out, 'alpha'))).toEqual(['settings not read: gh failed'])
     expect(code).toBe(1)
   })
 
@@ -383,8 +399,7 @@ describe('fleet — merge settings (issue 154)', { timeout: 30_000 }, () => {
     repo(b, 'jig', JIG)
     repo(b, 'alpha', onJig(), { origin: 'https://gitlab.com/o/alpha.git' })
     const { out, code } = fleet(b)
-    expect(line(out, 'alpha')).toContain('settings not read: origin is not on GitHub')
-    expect(line(out, 'alpha')).not.toMatch(/nothing differs/)
+    expect(parts(line(out, 'alpha'))).toEqual(['settings not read: origin is not on GitHub'])
     expect(code).toBe(1)
   })
 
@@ -396,8 +411,7 @@ describe('fleet — merge settings (issue 154)', { timeout: 30_000 }, () => {
     repo(b, 'alpha', onJig())
     const { allow_rebase_merge: _, ...noRebase } = RIGHT
     const { out, code } = fleet(b, { 'o/alpha': noRebase })
-    expect(line(out, 'alpha')).toContain("settings not read: gh's answer has no allow_rebase_merge")
-    expect(line(out, 'alpha')).not.toMatch(/nothing differs/)
+    expect(parts(line(out, 'alpha'))).toEqual(["settings not read: gh's answer has no allow_rebase_merge"])
     expect(code).toBe(1)
   })
 
