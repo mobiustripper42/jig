@@ -5,7 +5,7 @@ branch: task/drop-installs-trigger
 started: 2026-11-24T19:43:54Z
 ended:
 points:
-pr_numbers: [142, 143, 144, 145, 146, 147, 151, 152, 156, 162, 163, 164]
+pr_numbers: [142, 143, 144, 145, 146, 147, 151, 152, 156, 162, 163, 164, 165]
 status: open
 transcript: /home/eric/.claude/projects/-home-eric-jig/aa823fcc-9b0d-52be-a818-975758c4d468.jsonl
 ---
@@ -185,6 +185,20 @@ transcript: /home/eric/.claude/projects/-home-eric-jig/aa823fcc-9b0d-52be-a818-9
 **Points:** 2
 **Branch:** task/158-retro-deploy-days
 **Opened at:** 2026-12-03T05:37:48Z
+
+## Task 13: Fleet flags repos that allow squash or rebase merges
+
+**Completed:**
+- `scripts/fleet.mjs`: reads `allow_squash_merge`, `allow_rebase_merge` and `delete_branch_on_merge` through `gh api repos/<slug>` for each jig repo. A wrong setting goes on the repo's line and makes the run exit 1. A repo whose settings can't be read says why and never reads clean (issue 154).
+- `scripts/fleet.test.mjs`: 13 new tests behind a fake `gh` on `PATH`; the 12 existing tests are unchanged.
+- `.claude/CLAUDE-context.md`: the fleet line under Commands. DEC-J042 flipped to `active`.
+- Built with /build-task: 2 readback rounds and 1 implementer round; the test lock held.
+
+**Code review:** @code-review: no bugs. AC6 exactness, header/footer assertions and the DEC-J042 citation were fixed. The regex anchor and `gh` timeout were left alone under the no-guards standing rule. Whether jig itself should be checked is parked.
+**PR:** [PR #165](https://github.com/mobiustripper42/jig/pull/165)
+**Points:** 0 (unpointed)
+**Branch:** task/154-fleet-merge-settings
+**Opened at:** 2026-12-04T17:16:52Z
 
 **Next Steps:**
 
