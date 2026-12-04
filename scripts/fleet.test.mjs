@@ -9,9 +9,9 @@
 
 import { describe, expect, it } from 'vitest'
 import { execFileSync, spawnSync } from 'node:child_process'
-import { mkdirSync, mkdtempSync, renameSync, writeFileSync } from 'node:fs'
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, renameSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
-import { join } from 'node:path'
+import { delimiter, join } from 'node:path'
 
 const FLEET = join(process.cwd(), 'scripts', 'fleet.mjs')
 
@@ -57,12 +57,18 @@ const bench = ({ enclosed = false } = {}) => {
   }
   return { root, remotes: mkdtempSync(join(tmpdir(), 'fleet-remotes-')) }
 }
-const repo = (b, name, files) => {
+/**
+ * Issue 154: `origin` is stored as a GitHub address, because fleet reads the owner and name from it,
+ * and `insteadOf` sends every fetch and push to the local bare repo. Fleet reads the URL as stored in
+ * config, so it sees GitHub while git talks to the bare repo.
+ */
+const repo = (b, name, files, { origin = `https://github.com/o/${name}.git` } = {}) => {
   const bare = join(b.remotes, `${name}.git`)
   git(b.remotes, 'init', '-q', '--bare', '-b', 'main', bare)
   const dir = join(b.root, name)
   git(b.root, 'init', '-q', '-b', 'main', dir)
-  git(dir, 'remote', 'add', 'origin', bare)
+  git(dir, 'remote', 'add', 'origin', origin)
+  git(dir, 'config', `url.${bare}.insteadOf`, origin)
   commit(dir, files)
   return dir
 }
@@ -79,9 +85,56 @@ const CLASSES = 'file-classes:\n  - "CLAUDE.md": hybrid\n  - "docs/CHEATSHEET.md
 const JIG = { ...SHARED, 'jig-version': '6\n', '.claude/file-classes.yaml': CLASSES }
 const onJig = (extra = {}) => ({ ...SHARED, '.claude/jig-version': '6\n', ...extra })
 
-const fleet = (b) => {
-  const r = spawnSync(process.execPath, [FLEET, '--jig', join(b.root, 'jig')], { env: ENV, encoding: 'utf8' })
-  return { out: r.stdout + r.stderr, code: r.status }
+/** What GitHub says for a repo set to merge commits only, with delete-on-merge. */
+const RIGHT = {
+  name: 'r',
+  allow_merge_commit: true,
+  allow_squash_merge: false,
+  allow_rebase_merge: false,
+  delete_branch_on_merge: true,
+}
+
+/**
+ * A fake `gh`, first on PATH, standing in for GitHub. Each call's arguments go to `calls`, one line per
+ * call. `gh api repos/<slug>` prints `answers/<slug>.json` when the test set one, and RIGHT otherwise;
+ * an `answers/<slug>.fail` makes it exit 1 the way a signed-out or offline `gh` does.
+ */
+const fakeGh = (answers) => {
+  const dir = mkdtempSync(join(tmpdir(), 'fleet-gh-'))
+  mkdirSync(join(dir, 'bin'))
+  mkdirSync(join(dir, 'answers'))
+  writeFileSync(
+    join(dir, 'bin', 'gh'),
+    `#!/bin/sh
+printf '%s\\n' "$*" >> "$FAKE_GH_DIR/calls"
+f="$FAKE_GH_DIR/answers/$(printf '%s' "$2" | sed 's#^repos/##; s#/#_#g')"
+if [ -f "$f.fail" ]; then echo "gh: HTTP 502: Bad Gateway" >&2; exit 1; fi
+if [ -f "$f.json" ]; then cat "$f.json"; else cat "$FAKE_GH_DIR/right.json"; fi
+`,
+    { mode: 0o755 },
+  )
+  writeFileSync(join(dir, 'right.json'), JSON.stringify(RIGHT))
+  for (const [slug, answer] of Object.entries(answers)) {
+    const f = join(dir, 'answers', slug.replace('/', '_'))
+    if (answer === 'fail') writeFileSync(`${f}.fail`, '')
+    else writeFileSync(`${f}.json`, JSON.stringify(answer))
+  }
+  return dir
+}
+
+/**
+ * `answers` maps a slug (`o/alpha`) to what `gh` says for it, or 'fail'. Every repo left out gets
+ * RIGHT, so a test about drift reads exactly as it did before fleet read settings.
+ */
+const fleet = (b, answers = {}) => {
+  const gh = fakeGh(answers)
+  const r = spawnSync(process.execPath, [FLEET, '--jig', join(b.root, 'jig')], {
+    env: { ...ENV, PATH: `${join(gh, 'bin')}${delimiter}${process.env.PATH}`, FAKE_GH_DIR: gh },
+    encoding: 'utf8',
+  })
+  const log = join(gh, 'calls')
+  const calls = existsSync(log) ? readFileSync(log, 'utf8').split('\n').filter(Boolean) : []
+  return { out: r.stdout + r.stderr, code: r.status, calls }
 }
 /** The one summary line for a repo, so an assertion cannot be satisfied by the detail below it. */
 const line = (out, name) => out.split('\n').find((l) => new RegExp(`^  ${name}\\s`).test(l)) ?? ''
@@ -221,5 +274,156 @@ describe('fleet', { timeout: 30_000 }, () => {
     expect(out).toMatch(/^jig at origin\/main [0-9a-f]{7}/m)
     expect(out).not.toMatch(/^── beta ──$/m)
     expect(code).toBe(1)
+  })
+})
+
+/** What a repo's line says after its name and sha, split on the separator between its parts. */
+const parts = (l) => l.replace(/^ {2}\S+\s+[0-9a-f]{7,}\s{2}/, '').split(' · ')
+/** The Wording line printed once after the repo lines when any setting is wrong. */
+const FOOTER = 'merge settings: change them on GitHub under Settings → General → Pull Requests'
+
+/**
+ * Issue 154: stacked pull requests stay clean only with merge commits (DEC-J042), and retargeting a
+ * child after its parent merges needs the branch deleted on merge. A repo that allows squash or rebase
+ * reads clean on drift and still breaks the stack, so fleet reads the three settings from GitHub.
+ */
+describe('fleet — merge settings (issue 154)', { timeout: 30_000 }, () => {
+  it('AC1: a repo with every setting right reads as today, origin over https', () => {
+    const b = bench()
+    const jig = repo(b, 'jig', JIG)
+    repo(b, 'r', onJig(), { origin: 'https://github.com/o/r.git' })
+    const { out, code, calls } = fleet(b)
+    expect(calls).toContain('api repos/o/r')
+    expect(line(out, 'r')).toMatch(/^ {2}r {2}[0-9a-f]{7,} {2}nothing differs$/)
+    const sha = git(jig, 'rev-parse', '--short', 'origin/main')
+    expect(out.split('\n')).toContain(
+      `fleet — every repo beside jig, origin/main against jig origin/main ${sha}, and its merge settings`,
+    )
+    expect(out).not.toContain(FOOTER)
+    expect(code).toBe(0)
+  })
+
+  it('AC1: a repo with every setting right reads as today, origin over ssh', () => {
+    const b = bench()
+    repo(b, 'jig', JIG)
+    repo(b, 'r', onJig(), { origin: 'git@github.com:o/r.git' })
+    const { out, code, calls } = fleet(b)
+    expect(calls).toContain('api repos/o/r')
+    expect(line(out, 'r')).toMatch(/^ {2}r {2}[0-9a-f]{7,} {2}nothing differs$/)
+    expect(code).toBe(0)
+  })
+
+  it('AC2: squash merging on is flagged, and the line shows only that', () => {
+    // Drift is clean here, so the settings problem is the whole line: it never says "nothing
+    // differs" while the repo fails, and drift's report block has nothing to print.
+    const b = bench()
+    repo(b, 'jig', JIG)
+    repo(b, 'alpha', onJig())
+    const { out, code } = fleet(b, { 'o/alpha': { ...RIGHT, allow_squash_merge: true } })
+    expect(line(out, 'alpha')).toMatch(/^ {2}alpha {2}[0-9a-f]{7,} {2}allow_squash_merge → false$/)
+    expect(out).not.toMatch(/^── alpha ──$/m)
+    expect(code).toBe(1)
+  })
+
+  it('AC2: the merge-settings footer prints once, however many repos are flagged', () => {
+    const b = bench()
+    repo(b, 'jig', JIG)
+    repo(b, 'alpha', onJig())
+    repo(b, 'beta', onJig())
+    const squash = { ...RIGHT, allow_squash_merge: true }
+    const { out } = fleet(b, { 'o/alpha': squash, 'o/beta': squash })
+    expect(out.split('\n').filter((l) => l === FOOTER)).toHaveLength(1)
+  })
+
+  it("AC2: a squash flag sits beside drift's count on the repo's one line", () => {
+    const b = bench()
+    repo(b, 'jig', JIG)
+    repo(b, 'alpha', onJig({ 'docs/CHEATSHEET.md': 'stale\n' }))
+    const { out, code } = fleet(b, { 'o/alpha': { ...RIGHT, allow_squash_merge: true } })
+    expect(parts(line(out, 'alpha'))).toEqual(expect.arrayContaining(['1 drift', 'allow_squash_merge → false']))
+    expect(out).toMatch(/^── alpha ──$/m)
+    expect(code).toBe(1)
+  })
+
+  it('AC3: rebase merging on is flagged', () => {
+    const b = bench()
+    repo(b, 'jig', JIG)
+    repo(b, 'alpha', onJig())
+    const { out, code } = fleet(b, { 'o/alpha': { ...RIGHT, allow_rebase_merge: true } })
+    expect(parts(line(out, 'alpha'))).toEqual(['allow_rebase_merge → false'])
+    expect(code).toBe(1)
+  })
+
+  it('AC4: delete-on-merge off is flagged', () => {
+    const b = bench()
+    repo(b, 'jig', JIG)
+    repo(b, 'alpha', onJig())
+    const { out, code } = fleet(b, { 'o/alpha': { ...RIGHT, delete_branch_on_merge: false } })
+    expect(parts(line(out, 'alpha'))).toEqual(['delete_branch_on_merge → true'])
+    expect(code).toBe(1)
+  })
+
+  it("AC5: every wrong setting is named on the repo's one line", () => {
+    // No order is asserted: the spec names the parts and their separator, not their sequence.
+    const b = bench()
+    repo(b, 'jig', JIG)
+    repo(b, 'alpha', onJig())
+    const { out } = fleet(b, {
+      'o/alpha': { ...RIGHT, allow_squash_merge: true, allow_rebase_merge: true, delete_branch_on_merge: false },
+    })
+    expect(out.split('\n').filter((l) => /^ {2}alpha\s/.test(l))).toHaveLength(1)
+    expect(parts(line(out, 'alpha')).sort()).toEqual(
+      ['allow_rebase_merge → false', 'allow_squash_merge → false', 'delete_branch_on_merge → true'],
+    )
+  })
+
+  it('AC5: two wrong settings are both named on the line', () => {
+    const b = bench()
+    repo(b, 'jig', JIG)
+    repo(b, 'alpha', onJig())
+    const { out } = fleet(b, { 'o/alpha': { ...RIGHT, allow_squash_merge: true, allow_rebase_merge: true } })
+    expect(parts(line(out, 'alpha')).sort()).toEqual(['allow_rebase_merge → false', 'allow_squash_merge → false'])
+  })
+
+  it('AC6: says so when gh fails, and the repo does not pass', () => {
+    const b = bench()
+    repo(b, 'jig', JIG)
+    repo(b, 'alpha', onJig())
+    const { out, code } = fleet(b, { 'o/alpha': 'fail' })
+    expect(parts(line(out, 'alpha'))).toEqual(['settings not read: gh failed'])
+    expect(code).toBe(1)
+  })
+
+  it('AC6: says so when origin is not on GitHub, and the repo does not pass', () => {
+    const b = bench()
+    repo(b, 'jig', JIG)
+    repo(b, 'alpha', onJig(), { origin: 'https://gitlab.com/o/alpha.git' })
+    const { out, code } = fleet(b)
+    expect(parts(line(out, 'alpha'))).toEqual(['settings not read: origin is not on GitHub'])
+    expect(code).toBe(1)
+  })
+
+  it("AC6: says so when gh's answer has no field, and the repo does not pass", () => {
+    // GitHub leaves the allow_* fields out when the token cannot administer the repo. A missing
+    // field read as "not true" would call a squash-merging repo clean.
+    const b = bench()
+    repo(b, 'jig', JIG)
+    repo(b, 'alpha', onJig())
+    const { allow_rebase_merge: _, ...noRebase } = RIGHT
+    const { out, code } = fleet(b, { 'o/alpha': noRebase })
+    expect(parts(line(out, 'alpha'))).toEqual(["settings not read: gh's answer has no allow_rebase_merge"])
+    expect(code).toBe(1)
+  })
+
+  it('AC7: a repo that is not on jig never gets a settings call', () => {
+    // The call for alpha is the control: without it, an empty log would pass for a gh that was
+    // never on PATH at all.
+    const b = bench()
+    repo(b, 'jig', JIG)
+    repo(b, 'alpha', onJig())
+    repo(b, 'gamma', { 'README.md': 'predates jig\n' })
+    const { calls } = fleet(b)
+    expect(calls).toContain('api repos/o/alpha')
+    expect(calls.filter((c) => /gamma/.test(c))).toEqual([])
   })
 })
