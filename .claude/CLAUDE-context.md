@@ -51,7 +51,7 @@ npm run gen:decisions       # regenerate docs/DECISIONS.md — run after editing
 npm run test                # vitest
 
 node scripts/drift.mjs ../<project>          # what a project's copies differ from jig
-npm run fleet                                # every repo beside jig: its origin/main vs jig's, one line each
+npm run fleet                                # every repo beside jig: its origin/main vs jig's and its merge settings, one line each
 npm run sync -- ../<project>                 # what a sync would carry, file by file; writes nothing
 npm run sync -- ../<project> --pr            # carry it in a worktree; push and open the PR only if the gates pass
 npm run sync -- ../<project> --clean         # remove what a red --pr left behind

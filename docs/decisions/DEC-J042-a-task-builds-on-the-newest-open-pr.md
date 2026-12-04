@@ -3,7 +3,7 @@ schema: 1
 id: DEC-J042
 title: "A task builds on the newest open pull request, and /build-task cuts the branch"
 topic: "Session workflow & skills"
-status: "draft"
+status: "active"
 date: "2026-11-29"
 ruling: "A task builds on the newest open task, feature or claude pull request, or main when none is open. base.mjs says which, the spec's Cut from line can override it, and /build-task cuts the branch from that line."
 claims:
