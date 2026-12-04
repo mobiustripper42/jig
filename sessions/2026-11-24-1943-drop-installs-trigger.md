@@ -188,9 +188,9 @@ transcript: /home/eric/.claude/projects/-home-eric-jig/aa823fcc-9b0d-52be-a818-9
 
 **Next Steps:**
 
-_Saved 2026-12-03T04:58:22Z by /save-this._
+_Saved 2026-12-04T16:49:42Z by /save-this._
 
-**Next task:** issue 158 — Retro splits a phase's days into dev and waiting on deploy; normal loop (proposed, from the last save's order).
+**Next task:** issue 154 — Fleet flags repos that allow squash or rebase merges; spec written to issue 154; run `/build-task`.
 
 **Open pull requests:** none — every pull request in `pr_numbers` is merged.
 
@@ -210,10 +210,12 @@ _Saved 2026-12-03T04:58:22Z by /save-this._
 **Parking lot:**
 1. Changed-signature routing after readback
 2. Hostname:port still matches LINE_CITATION
+3. Feature-branch issues stay open (DEC-J042 fallback: `closes #N` into `feature/*` never fires; Haul)
+4. Issue 155: add localhost question (operator: no localhost:3000 or equivalent, e.g. Tailscale to mill-dev, makes cloud a non-starter; it is 155's first question)
 
 **Carry-over:**
+- All six jig repos were set to merge commits only on 2026-12-04 (operator ran `gh api -X PATCH` for centerline, sheepdog, soundings; verified). Issue 154's AC8 flips centerline's squash back on by hand to test, then off.
 - Issue 159 (PR 163, merged) rollout: every project's `verify` gains the line-number check on its next sync. Muster has 3 citations to convert; Haul's were fixed under Haul issue 301. Recount on each `origin/main` before trusting those numbers.
-- `LINE_CITATION` still matches a dotted host with a port (`api.example.com:443`), accepted under the spec's Fallback; a sync that goes red on one is parking lot 2.
-- After 158: 154 (fleet merge settings), 155 (research; needs the operator's VPS bill and plan, plus a cloud trial).
+- After 154: 155 (research; needs the localhost answer first, then the operator's VPS bill and plan, plus a cloud trial).
 
 **Context:**
